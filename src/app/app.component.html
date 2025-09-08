@@ -1,0 +1,47 @@
+<form [formGroup]="objectDetectionForm" (ngSubmit)="onSubmit()" class="object-detection-form">
+  <h1>DEMO</h1>
+  <div *ngFor="let feature of featureHierarchy">
+    <div class="form-group"
+      *ngIf="isFeatureEnabled[feature.feature.featureName] && feature.feature.featureName == 'ObjectDetectionMain'">
+      <h2>Smart Safety - Smart Safety Object Detection Application</h2>
+    </div>
+    <div class="form-group"
+      *ngIf="isFeatureEnabled[feature.feature.featureName] && feature.feature.featureName == 'ObjectDetectionWithUpload'">
+      <h2>Version 1.2.0 Specific application Using Feature Flag</h2>
+    </div>
+    <div *ngIf="isFeatureEnabled[feature.feature.featureName] && feature.feature.featureName == 'ObjectDetectionMain'">
+      <div class="form-group">
+        <label for="fileInput">Upload Image:</label>
+        <input id="fileInput" type="file" (change)="onFileSelected($event)" />
+      </div>
+
+      <div class="form-group">
+        <button type="button" (click)="onDetectObject()">Detect Object</button>
+      </div>
+    </div>
+    <div
+      *ngIf="isFeatureEnabled[feature.feature.featureName] && feature.feature.featureName == 'ObjectDetectionWithUpload'">
+      <div *ngIf="feature.subFeatures && feature.subFeatures.length > 0">
+        <div *ngFor="let subFeature of feature.subFeatures" class="sub-feature">          
+          <div class="form-group"
+            *ngIf="isFeatureEnabled[subFeature.featureName] && subFeature.featureName == 'Display'">
+            <label for="fileInput">Sub Feature No 1 For Sub Feature DISPLAY!!</label>
+            <input id="fileInput" type="file" (change)="onFileSelected($event)" disabled />
+            <textarea id="txtInput" type="textarea" (change)="onFileSelected($event)" disabled></textarea>
+          </div>
+          <div class="form-group"
+            *ngIf="isFeatureEnabled[subFeature.featureName] && subFeature.featureName == 'Upload'">
+            <label for="fileInput">Sub Feature No 2 For Sub Feature UPLOAD!!</label>
+            <input id="fileInput" type="file" (change)="onFileSelected($event)" disabled />
+            <button type="button" (click)="onDetectObject()" disabled>Detect Object</button>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="loading" class="loader">Loading...</div>
+      <div *ngIf="resultImageUrl && !loading" class="result">
+        <h3>Result:</h3>
+        <img [src]="resultImageUrl" alt="Detected Object" />
+      </div>
+    </div>
+  </div>
+</form>
